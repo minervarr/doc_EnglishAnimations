@@ -75,4 +75,6 @@ Build the manual with: cd docs/manual \&\& latexmk -lualatex main.tex
 
 Update 2026-12-26 (Minervarr refactor): render.sh moved to test\_EnglishAnimations/render/render.sh; src\_EnglishAnimations keeps the scenes, pyproject.toml, .python-version and uv.lock and has ESSENCE.tex. The render command is now: test\_EnglishAnimations/render/render.sh h scenes/fibonacci.py FibonacciSpiral
 
+Update 2026-12-26 (Python decision): the Manim project folder educationEnglish/ (scene, pyproject.toml, uv.lock, .python-version) moved from src\_EnglishAnimations to test\_EnglishAnimations/educationEnglish/ because it is a developer tool, not essential code. src\_EnglishAnimations now has no code (LICENSE, ESSENCE.tex). Run the tests with: cmake -S test\_EnglishAnimations -B build \&\& ctest --test-dir build
+
 \end{document}

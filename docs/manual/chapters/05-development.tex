@@ -2,7 +2,7 @@
 \chapter{Building and Testing}\label{ch:development}
 There is no program to build and there are no automated tests; the check is to render the scene at low quality and look at it. A quick syntax check that does not need Manim installed:
 \begin{verbatim}
-python -m py_compile educationEnglish/scenes/fibonacci.py
+python -m py_compile test_EnglishAnimations/educationEnglish/scenes/fibonacci.py
 \end{verbatim}
 When adding a new topic, add a new file under \texttt{scenes/}, keep parameters as class attributes so that variants need no copy of the code, and keep generated media out of git.
 
