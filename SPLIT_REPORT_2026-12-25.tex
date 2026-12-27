@@ -1,0 +1,40 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage[margin=1.8cm]{geometry}\usepackage{fvextra}
+\title{EnglishAnimations: report of the split into src\_, doc\_ and test\_}\date{2026-12-25}
+\begin{document}\maketitle
+Historical record, in Spanish, as written that day: what was compared before and after, what passed, what was
+\textbf{not} tested and what was left to decide. Names and paths are those of that date and may have changed since.
+Lines about credentials and personal data were left out.
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+PRUEBA Animations (prefijo ANI) - original: ~/code/minervarr/animations
+==============================================================
+src_Animations  (educationEnglish/{scenes/fibonacci.py,pyproject.toml,uv.lock,.python-version,render.sh,.gitignore} + .gitignore raiz - 7 ficheros)
+doc_Animations  (README.md, educationEnglish/README.tex, docs/manual (9), AGENTS.md, CLAUDE.md, .gitignore - 14 ficheros)
+test_Animations (CMakeLists.txt, .gitignore, tests/static_check.py, tests/import_scene.py - 4 ficheros)
+Original: 18 ficheros rastreados por git. No es CMake: es python/shell/docs.
+REPARTO: solo se reparte lo rastreado por git (git ls-files, 260 KB); los 417 MB del disco (media/, .venv/, renders) NO se copiaron. Poco codigo: una escena de ~100 lineas.
+
+2. DECISIONES
+- LICENSE: el original NO tiene LICENSE; no se invento.
+- Rutas ~: ninguna en src_ ni test_. En doc_ una, historica: docs/manual/latexmkrc linea 16 (ruta de la clase apa7x, igual que el original).
+- doc_ lleva AGENTS.md (CLAUDE.md enlace) NUEVO, con cabecera de mapeo rutas viejas -> nuevas; el original no tenia ninguno. Y .gitignore con docs/manual/build/.
+- Los directorios build/ de docs/manual (ignorados por git) NO se copiaron.
+- test_ CMakeLists raiz: project LANGUAGES NONE; variables de cache ANI_SRC_DIR (defecto ../src_Animations; si falta: FATAL_ERROR claro, probado con /nonexistent) y ANI_DOC_DIR (defecto ../doc_Animations; ningun test la necesita, solo aviso STATUS).
+
+3. TABLA DE PRUEBAS (Debug no aplica, scripts)
+LINEA BASE (original, copia en _scratch/orig_Animations): el original NO tiene pruebas ctest ni pytest.
+Sin pruebas ('No tests'). Comprobaciones: parseo ast de scenes/fibonacci.py OK; bash -n render.sh rc 0; 'import manim' FALLA (no instalado; requeriria uv sync con red, no hecho).
+REPARTO (test_Animations): ctest: animations_static Passed (clases FibonacciSpiral/FibonacciShort, pyproject, uv.lock, bash -n render.sh); animations_import_scene Skipped (codigo 77, manim no instalado; corre si se pasa -DPython3_EXECUTABLE de un venv con manim). Total 2 tests NUEVOS, declarado. Los videos no se renderizan.
+Manual LaTeX (latexmk -lualatex en copia privada): original rc 0, 11 paginas; doc_ rc 0, 11 paginas. Sin diferencias.
+No hubo intermitentes (corridas repetidas iguales).
+
+4. QUE HABRIA QUE CAMBIAR EN EL ORIGINAL Y CONSUMIDORES
+- El original no tiene PKGBUILD (Animations); nada que ajustar en empaquetado.
+
+- README y manual hablan de un repo unico; solo AGENTS.md de doc_ mapea las rutas.
+
+5. NO CLASIFICADO / A CONFIRMAR
+- Scratch: ~/pkg_t30/split/_scratch/{orig_Animations,b_*_Animations*,doc_run_Animations}.
+
+\end{Verbatim}
+\end{document}
